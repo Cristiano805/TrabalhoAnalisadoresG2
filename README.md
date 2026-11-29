@@ -8,7 +8,8 @@
 ## Integrante
 - **Nome:** Cristiano Ferreira De Mattos
 - **Matrícula:** 2320397
-
+- **Nome:** Felipe Eduardo Nunes Silva
+- **Matrícula:** 2320615
 ---
 
 ## 1. Descrição do Projeto
