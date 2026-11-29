@@ -12,7 +12,8 @@ reserved = {
     'SENAO': 'SENAO',
     'ENTAO': 'ENTAO',
     'REPITA': 'REPITA',
-    'VEZES': 'VEZES'
+    'VEZES': 'VEZES',
+    'PARALELO': 'PARALELO'
 }
 
 tokens = ['ID', 'NUM', 'STR','SETA', 'IGUAL',
