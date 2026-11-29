@@ -1,0 +1,7 @@
+# INVALIDO (sintatico): comparacoes encadeadas nao sao permitidas
+INICIO
+VAR x = 5
+SE 1 < x < 10 ENTAO
+    IMPRIMIR x
+FIM
+FIM

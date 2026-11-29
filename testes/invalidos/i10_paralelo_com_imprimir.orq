@@ -1,0 +1,8 @@
+# INVALIDO (PARALELO): so sao permitidas chamadas SERVICO dentro do bloco
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> preco
+    IMPRIMIR preco
+    SERVICO verificar_estoque(10) -> estoque
+FIM
+FIM

@@ -1,0 +1,6 @@
+# INVALIDO (sintatico): SENAO sem SE correspondente
+INICIO
+IMPRIMIR 1
+SENAO
+IMPRIMIR 2
+FIM

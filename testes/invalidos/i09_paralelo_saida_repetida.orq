@@ -1,0 +1,8 @@
+# INVALIDO (PARALELO): duas chamadas usam a mesma variavel de saida
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> resultado
+    SERVICO verificar_estoque(10) -> resultado
+FIM
+IMPRIMIR resultado
+FIM

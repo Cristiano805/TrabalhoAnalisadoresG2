@@ -1,0 +1,25 @@
+# Testa SE aninhado, SE sem SENAO, SENAO ligado ao SE mais proximo
+# e a regra de verdade do Python (0 e "" sao falsos)
+INICIO
+VAR x = 7
+SE x > 5 ENTAO
+    SE x > 10 ENTAO
+        IMPRIMIR "grande"
+    SENAO
+        IMPRIMIR "medio"
+    FIM
+FIM
+SE x == 0 ENTAO
+    IMPRIMIR "zero"
+FIM
+SE 0 ENTAO
+    IMPRIMIR "nao deveria aparecer"
+SENAO
+    IMPRIMIR "zero e falso"
+FIM
+SE "" ENTAO
+    IMPRIMIR "nao deveria aparecer"
+SENAO
+    IMPRIMIR "string vazia e falsa"
+FIM
+FIM

@@ -1,0 +1,4 @@
+# INVALIDO (sintatico): palavras reservadas sao sensiveis a maiusculas/minusculas
+inicio
+IMPRIMIR 1
+fim

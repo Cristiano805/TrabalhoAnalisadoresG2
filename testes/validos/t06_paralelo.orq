@@ -1,0 +1,21 @@
+# Testa PARALELO (bonus): 3 chamadas, argumentos com expressoes que usam
+# variaveis definidas ANTES do bloco, e PARALELO dentro de um SE
+INICIO
+VAR base = 5
+PARALELO
+    SERVICO buscar_usuario(1) -> u1
+    SERVICO buscar_usuario(base - 2) -> u3
+    SERVICO buscar_preco(base * 4) -> preco
+FIM
+IMPRIMIR u1
+IMPRIMIR u3
+IMPRIMIR preco
+SE preco > 100 ENTAO
+    PARALELO
+        SERVICO calcular_total(preco, 2) -> total
+        SERVICO aplicar_desconto(preco, 10) -> desconto
+    FIM
+    IMPRIMIR total
+    IMPRIMIR desconto
+FIM
+FIM

@@ -1,0 +1,5 @@
+# INVALIDO (sintatico): o FIM abaixo fecha o REPITA; falta o FIM do programa
+INICIO
+REPITA 3 VEZES
+    IMPRIMIR "oi"
+FIM

@@ -1,0 +1,7 @@
+# INVALIDO (PARALELO): argumento depende do resultado de outra chamada do mesmo bloco
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> preco
+    SERVICO calcular_total(preco, 2) -> total
+FIM
+FIM

@@ -1,0 +1,5 @@
+# INVALIDO (sintatico): operador sem operando a direita
+INICIO
+VAR x = 2 *
+IMPRIMIR x
+FIM

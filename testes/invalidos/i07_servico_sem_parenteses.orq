@@ -1,0 +1,5 @@
+# INVALIDO (sintatico): chamada de servico sem parenteses
+INICIO
+SERVICO buscar_usuario -> nome
+IMPRIMIR nome
+FIM

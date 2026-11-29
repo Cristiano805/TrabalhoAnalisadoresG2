@@ -31,7 +31,7 @@ arquivo.orq ──► [ Lexer ──► Parser ──► Gerador ] ──► arq
 ## 2. Estrutura do Repositório
 ```text
 TrabalhoAnalisadoresG2/
-├── docs/        # Relatório e catálogo de serviços (servicos.md)
+├── docs/        # Relatório (relatorio.md) e catálogo de serviços (servicos.md)
 ├── exemplos/    # Programas .orq válidos (fornecidos no orqlang-kit)
 ├── runtime/     # Biblioteca do professor: servicos.py, orqlang_runtime.py
 ├── saidas/      # Arquivos .py gerados pelo transpilador
@@ -41,7 +41,10 @@ TrabalhoAnalisadoresG2/
 │   ├── codegen.py   # Gerador de código Python
 │   ├── main.py      # Ponto de entrada (CLI do transpilador)
 │   └── testar.py    # Bateria de testes automatizados
-├── testes/      # Saídas esperadas (*.esperado.txt) e programas inválidos
+├── testes/
+│   ├── validos/     # Testes próprios válidos (.orq + .esperado.txt)
+│   ├── invalidos/   # Testes próprios inválidos (devem ser rejeitados)
+│   └── *.esperado.txt, invalidos.orq.txt, test_servicos.py   # do kit do professor
 ├── Makefile     # Atalhos para compilar, testar e limpar
 └── README.md
 ```
@@ -58,6 +61,9 @@ comando     ::= VAR ID = expr
               | IMPRIMIR expr
               | SE expr ENTAO comandos [ SENAO comandos ] FIM
               | REPITA expr VEZES comandos FIM
+              | PARALELO chamadas FIM                        (bônus)
+chamadas    ::= chamada chamada { chamada }                  (duas ou mais)
+chamada     ::= SERVICO ID ( [ argumentos ] ) -> ID
 argumentos  ::= expr { , expr }
 
 expr        ::= expr ( == | != | < | <= | > | >= ) expr     (não associativo)
@@ -77,7 +83,7 @@ expr        ::= expr ( == | != | < | <= | > | >= ) expr     (não associativo)
 | 4 | `-` unário | direita |
 | 5 | valores, variáveis e `( expr )` | — |
 
-> **Bônus `PARALELO`:** ainda não implementado — o exemplo `exemplos/06_paralelo_bonus.orq` é rejeitado.
+> **Bônus `PARALELO` implementado:** as variáveis de saída de um bloco devem ser distintas e os argumentos não podem depender de saídas de outras chamadas do mesmo bloco. Detalhes no [relatório](docs/relatorio.md).
 
 ---
 
@@ -139,8 +145,19 @@ python saidas/02_loja.py
 python src/testar.py
 ```
 O script:
-- transpila cada `exemplos/*.orq`, executa o Python gerado e compara a saída com `testes/<nome>.esperado.txt`;
-- verifica que cada programa inválido (blocos de `testes/invalidos.orq.txt` e arquivos `testes/*.orq`) é **rejeitado**.
+- **válidos:** transpila, executa e compara a saída com o `.esperado.txt` de cada programa em `exemplos/` (esperados em `testes/`) e em `testes/validos/`;
+- **inválidos:** verifica que cada bloco de `testes/invalidos.orq.txt` e cada arquivo de `testes/invalidos/` é **rejeitado**.
+
+| Teste próprio | O que verifica |
+| :--- | :--- |
+| `validos/t01_expressoes` | precedência, associatividade, menos unário, `/` decimal, comparações, literais |
+| `validos/t02_condicionais` | `SE` aninhado, `SE` sem `SENAO`, regra de verdade do Python |
+| `validos/t03_repeticao` | contagem avaliada uma vez, `REPITA 0`, laços aninhados |
+| `validos/t04_servicos` | serviços com/sem retorno, expressão como argumento, serviço dentro de `SE` |
+| `validos/t05_reatribuicao` | reatribuição, booleanos, identificador com `_` |
+| `validos/t06_paralelo` | `PARALELO` com 3 chamadas, argumentos com expressões, `PARALELO` dentro de `SE` |
+| `invalidos/i01` … `i08` | caractere ilegal, operador sem operando, comparação encadeada, falta de `FIM`, string não fechada, palavra reservada minúscula, serviço sem parênteses, `SENAO` sem `SE` |
+| `invalidos/i09` … `i14` | `PARALELO`: saída repetida, `IMPRIMIR` no bloco, chamada sem `->`, uma só chamada, dependência entre chamadas, `PARALELO` aninhado |
 
 Testes da biblioteca de serviços fornecida:
 ```bash

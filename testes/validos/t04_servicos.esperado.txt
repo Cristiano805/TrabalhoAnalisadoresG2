@@ -1,0 +1,5 @@
+LOG: inicio
+Carla
+500.0
+LOG: usuario inativo
+10.0

@@ -1,0 +1,4 @@
+# INVALIDO (lexico): string sem aspas de fechamento
+INICIO
+IMPRIMIR "texto sem fechar
+FIM

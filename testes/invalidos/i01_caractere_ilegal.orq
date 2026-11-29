@@ -1,0 +1,5 @@
+# INVALIDO (lexico): caractere ilegal '$'
+INICIO
+VAR preco = 10 $ 2
+IMPRIMIR preco
+FIM

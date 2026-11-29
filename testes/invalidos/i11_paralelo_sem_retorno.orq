@@ -1,0 +1,7 @@
+# INVALIDO (PARALELO): toda chamada dentro do bloco precisa de "-> ID"
+INICIO
+PARALELO
+    SERVICO registrar_log("a")
+    SERVICO buscar_preco(10) -> preco
+FIM
+FIM

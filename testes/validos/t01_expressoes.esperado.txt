@@ -1,0 +1,14 @@
+14
+20
+5
+3
+-6
+-5
+2.5
+5.0
+2.0
+True
+False
+texto
+True
+False

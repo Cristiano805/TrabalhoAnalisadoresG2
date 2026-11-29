@@ -1,0 +1,19 @@
+# Testa REPITA: contagem por expressao avaliada uma unica vez,
+# zero iteracoes e lacos aninhados
+INICIO
+VAR n = 2
+REPITA n + 1 VEZES      # 3 iteracoes, mesmo n mudando dentro do laco
+    IMPRIMIR n
+    VAR n = n + 10
+FIM
+REPITA 0 VEZES
+    IMPRIMIR "nunca"
+FIM
+VAR contador = 0
+REPITA 2 VEZES
+    REPITA 3 VEZES
+        VAR contador = contador + 1
+    FIM
+FIM
+IMPRIMIR contador       # 6
+FIM

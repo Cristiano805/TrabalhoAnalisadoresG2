@@ -1,0 +1,6 @@
+# INVALIDO (PARALELO): o bloco exige duas ou mais chamadas
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> preco
+FIM
+FIM

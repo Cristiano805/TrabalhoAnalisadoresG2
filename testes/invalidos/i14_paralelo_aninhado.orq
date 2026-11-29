@@ -1,0 +1,10 @@
+# INVALIDO (PARALELO): PARALELO aninhado nao e permitido
+INICIO
+PARALELO
+    SERVICO buscar_preco(10) -> preco
+    PARALELO
+        SERVICO buscar_usuario(1) -> a
+        SERVICO buscar_usuario(3) -> b
+    FIM
+FIM
+FIM

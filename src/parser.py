@@ -53,6 +53,61 @@ def p_comando_repita(p):
     'comando : REPITA expr VEZES comandos FIM'
     p[0] = ('repita', p[2], p[4])
 
+# --- PARALELO (BÔNUS) ---
+# Dentro do bloco só são aceitas chamadas SERVICO com "-> ID", e no mínimo duas.
+# Como 'chamada' é um não-terminal separado de 'comando', VAR/IMPRIMIR/SE/REPITA
+# e PARALELO aninhado são rejeitados pela própria gramática.
+
+def p_comando_paralelo(p):
+    'comando : PARALELO chamadas FIM'
+    chamadas = p[2]
+    linha = p.lineno(1)
+    saidas = [destino for (_, _, _, destino) in chamadas]
+
+    # Regra 1: cada chamada deve usar uma variável de saída diferente
+    vistas = set()
+    for destino in saidas:
+        if destino in vistas:
+            registrar_erro(f"Erro no bloco PARALELO (linha {linha}): "
+                           f"variável de saída '{destino}' usada mais de uma vez")
+        vistas.add(destino)
+
+    # Regra 2: argumentos não podem depender de saídas de OUTRAS chamadas do bloco
+    for (_, nome, args, destino) in chamadas:
+        outras = set(saidas) - {destino}
+        usadas = set()
+        for a in args:
+            usadas |= ids_da_expr(a)
+        for dep in sorted(usadas & outras):
+            registrar_erro(f"Erro no bloco PARALELO (linha {linha}): argumento de "
+                           f"'{nome}' depende de '{dep}', produzido no mesmo bloco")
+
+    p[0] = ('paralelo', chamadas)
+
+def p_chamadas_duas(p):
+    'chamadas : chamada chamada'
+    p[0] = [p[1], p[2]]
+
+def p_chamadas_varias(p):
+    'chamadas : chamadas chamada'
+    p[0] = p[1] + [p[2]]
+
+def p_chamada(p):
+    'chamada : SERVICO ID APAR argumentos_opc FPAR SETA ID'
+    p[0] = ('chamada', p[2], p[4], p[7])
+
+def ids_da_expr(no):
+    """Devolve o conjunto de identificadores usados em uma expressão."""
+    match no:
+        case ('id', nome):
+            return {nome}
+        case ('binop', _, esq, dir):
+            return ids_da_expr(esq) | ids_da_expr(dir)
+        case ('uminus', e) | ('paren', e):
+            return ids_da_expr(e)
+        case _:
+            return set()
+
 # --- ARGUMENTOS DE SERVIÇO ---
 
 def p_argumentos_opc_vazio(p):
@@ -118,13 +173,16 @@ def p_expr_falso(p):
 
 # --- TRATAMENTO DE ERRO SINTÁTICO ---
 
+def registrar_erro(msg):
+    print(msg)
+    erros_sintaticos.append(msg)
+
 def p_error(p):
     if p:
         msg = f"Erro sintático na linha {p.lineno}: token inesperado '{p.value}' ({p.type})"
     else:
         msg = "Erro sintático: fim inesperado do arquivo (talvez falte um 'FIM')"
-    print(msg)
-    erros_sintaticos.append(msg)
+    registrar_erro(msg)
 
 # Constrói o analisador sintático
 parser = yacc.yacc()

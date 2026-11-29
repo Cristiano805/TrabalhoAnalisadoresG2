@@ -1,0 +1,14 @@
+# Testa reatribuicao de variaveis, booleanos e comparacoes como valores
+INICIO
+VAR ok = FALSO
+IMPRIMIR ok
+VAR ok = 1 < 2
+IMPRIMIR ok
+VAR total = 0
+REPITA 4 VEZES
+    VAR total = total + 2.5
+FIM
+IMPRIMIR total
+VAR _nome_2 = "identificador com sublinhado"
+IMPRIMIR _nome_2
+FIM

@@ -1,0 +1,20 @@
+# Testa chamadas de servico com e sem retorno, argumentos com expressoes
+# e servicos dentro de blocos
+INICIO
+SERVICO registrar_log("inicio")             # retorno descartado
+SERVICO buscar_usuario(3) -> nome
+IMPRIMIR nome
+SERVICO buscar_preco(10 + 10) -> preco      # argumento e uma expressao
+SERVICO calcular_total(preco, 2) -> total
+IMPRIMIR total
+SERVICO usuario_ativo(2) -> ativo
+SE ativo ENTAO
+    IMPRIMIR "ativo"
+SENAO
+    SERVICO registrar_log("usuario inativo")
+FIM
+SERVICO carregar_valores("b") -> valores
+SERVICO maior_valor(valores) -> maior
+SERVICO contar_valores(valores) -> qtd
+IMPRIMIR maior / qtd
+FIM

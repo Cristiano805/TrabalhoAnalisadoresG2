@@ -1,0 +1,3 @@
+medio
+zero e falso
+string vazia e falsa

@@ -1,0 +1,17 @@
+# Testa precedencia, associatividade, menos unario, divisao e literais
+INICIO
+IMPRIMIR 2 + 3 * 4          # 14
+IMPRIMIR (2 + 3) * 4        # 20
+IMPRIMIR 10 - 3 - 2         # 5  (associatividade a esquerda)
+IMPRIMIR -5 + 8             # 3
+IMPRIMIR -2 * 3             # -6 ((-2) * 3)
+IMPRIMIR -(2 + 3)           # -5
+IMPRIMIR 5 / 2              # 2.5 (divisao do Python)
+IMPRIMIR 2.5 * 2            # 5.0
+IMPRIMIR 8 / 2 / 2          # 2.0 (associatividade a esquerda)
+IMPRIMIR 1 + 2 * 3 >= 7     # True (comparacao tem a menor precedencia)
+IMPRIMIR 4 != 4             # False
+IMPRIMIR "texto"
+IMPRIMIR VERDADEIRO
+IMPRIMIR FALSO
+FIM
