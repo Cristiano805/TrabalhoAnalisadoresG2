@@ -1,0 +1,1886 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> programa
+Rule 1     programa -> INICIO comandos FIM
+Rule 2     comandos -> comando
+Rule 3     comandos -> comandos comando
+Rule 4     comando -> VAR ID ATRIB expr
+Rule 5     comando -> IMPRIMIR expr
+Rule 6     comando -> SERVICO ID APAR argumentos_opc FPAR
+Rule 7     comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID
+Rule 8     comando -> SE expr ENTAO comandos FIM
+Rule 9     comando -> SE expr ENTAO comandos SENAO comandos FIM
+Rule 10    comando -> REPITA expr VEZES comandos FIM
+Rule 11    argumentos_opc -> <empty>
+Rule 12    argumentos_opc -> argumentos
+Rule 13    argumentos -> expr
+Rule 14    argumentos -> argumentos VIRGULA expr
+Rule 15    expr -> expr MAIS expr
+Rule 16    expr -> expr MENOS expr
+Rule 17    expr -> expr MULT expr
+Rule 18    expr -> expr DIV expr
+Rule 19    expr -> expr IGUAL expr
+Rule 20    expr -> expr DIFERENTE expr
+Rule 21    expr -> expr MENOR expr
+Rule 22    expr -> expr MENOR_IGUAL expr
+Rule 23    expr -> expr MAIOR expr
+Rule 24    expr -> expr MAIOR_IGUAL expr
+Rule 25    expr -> MENOS expr
+Rule 26    expr -> APAR expr FPAR
+Rule 27    expr -> ID
+Rule 28    expr -> NUM
+Rule 29    expr -> STR
+Rule 30    expr -> VERDADEIRO
+Rule 31    expr -> FALSO
+
+Terminals, with rules where they appear
+
+APAR                 : 6 7 26
+ATRIB                : 4
+DIFERENTE            : 20
+DIV                  : 18
+ENTAO                : 8 9
+FALSO                : 31
+FIM                  : 1 8 9 10
+FPAR                 : 6 7 26
+ID                   : 4 6 7 7 27
+IGUAL                : 19
+IMPRIMIR             : 5
+INICIO               : 1
+MAIOR                : 23
+MAIOR_IGUAL          : 24
+MAIS                 : 15
+MENOR                : 21
+MENOR_IGUAL          : 22
+MENOS                : 16 25
+MULT                 : 17
+NUM                  : 28
+REPITA               : 10
+SE                   : 8 9
+SENAO                : 9
+SERVICO              : 6 7
+SETA                 : 7
+STR                  : 29
+VAR                  : 4
+VERDADEIRO           : 30
+VEZES                : 10
+VIRGULA              : 14
+error                : 
+
+Nonterminals, with rules where they appear
+
+argumentos           : 12 14
+argumentos_opc       : 6 7
+comando              : 2 3
+comandos             : 1 3 8 9 9 10
+expr                 : 4 5 8 9 10 13 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 26
+programa             : 0
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . programa
+    (1) programa -> . INICIO comandos FIM
+
+    INICIO          shift and go to state 2
+
+    programa                       shift and go to state 1
+
+state 1
+
+    (0) S' -> programa .
+
+
+
+state 2
+
+    (1) programa -> INICIO . comandos FIM
+    (2) comandos -> . comando
+    (3) comandos -> . comandos comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comandos                       shift and go to state 3
+    comando                        shift and go to state 4
+
+state 3
+
+    (1) programa -> INICIO comandos . FIM
+    (3) comandos -> comandos . comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    FIM             shift and go to state 10
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comando                        shift and go to state 11
+
+state 4
+
+    (2) comandos -> comando .
+
+    FIM             reduce using rule 2 (comandos -> comando .)
+    VAR             reduce using rule 2 (comandos -> comando .)
+    IMPRIMIR        reduce using rule 2 (comandos -> comando .)
+    SERVICO         reduce using rule 2 (comandos -> comando .)
+    SE              reduce using rule 2 (comandos -> comando .)
+    REPITA          reduce using rule 2 (comandos -> comando .)
+    SENAO           reduce using rule 2 (comandos -> comando .)
+
+
+state 5
+
+    (4) comando -> VAR . ID ATRIB expr
+
+    ID              shift and go to state 12
+
+
+state 6
+
+    (5) comando -> IMPRIMIR . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 13
+
+state 7
+
+    (6) comando -> SERVICO . ID APAR argumentos_opc FPAR
+    (7) comando -> SERVICO . ID APAR argumentos_opc FPAR SETA ID
+
+    ID              shift and go to state 21
+
+
+state 8
+
+    (8) comando -> SE . expr ENTAO comandos FIM
+    (9) comando -> SE . expr ENTAO comandos SENAO comandos FIM
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 22
+
+state 9
+
+    (10) comando -> REPITA . expr VEZES comandos FIM
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 23
+
+state 10
+
+    (1) programa -> INICIO comandos FIM .
+
+    $end            reduce using rule 1 (programa -> INICIO comandos FIM .)
+
+
+state 11
+
+    (3) comandos -> comandos comando .
+
+    FIM             reduce using rule 3 (comandos -> comandos comando .)
+    VAR             reduce using rule 3 (comandos -> comandos comando .)
+    IMPRIMIR        reduce using rule 3 (comandos -> comandos comando .)
+    SERVICO         reduce using rule 3 (comandos -> comandos comando .)
+    SE              reduce using rule 3 (comandos -> comandos comando .)
+    REPITA          reduce using rule 3 (comandos -> comandos comando .)
+    SENAO           reduce using rule 3 (comandos -> comandos comando .)
+
+
+state 12
+
+    (4) comando -> VAR ID . ATRIB expr
+
+    ATRIB           shift and go to state 24
+
+
+state 13
+
+    (5) comando -> IMPRIMIR expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    FIM             reduce using rule 5 (comando -> IMPRIMIR expr .)
+    VAR             reduce using rule 5 (comando -> IMPRIMIR expr .)
+    IMPRIMIR        reduce using rule 5 (comando -> IMPRIMIR expr .)
+    SERVICO         reduce using rule 5 (comando -> IMPRIMIR expr .)
+    SE              reduce using rule 5 (comando -> IMPRIMIR expr .)
+    REPITA          reduce using rule 5 (comando -> IMPRIMIR expr .)
+    SENAO           reduce using rule 5 (comando -> IMPRIMIR expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 14
+
+    (25) expr -> MENOS . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 35
+
+state 15
+
+    (26) expr -> APAR . expr FPAR
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 36
+
+state 16
+
+    (27) expr -> ID .
+
+    MAIS            reduce using rule 27 (expr -> ID .)
+    MENOS           reduce using rule 27 (expr -> ID .)
+    MULT            reduce using rule 27 (expr -> ID .)
+    DIV             reduce using rule 27 (expr -> ID .)
+    IGUAL           reduce using rule 27 (expr -> ID .)
+    DIFERENTE       reduce using rule 27 (expr -> ID .)
+    MENOR           reduce using rule 27 (expr -> ID .)
+    MENOR_IGUAL     reduce using rule 27 (expr -> ID .)
+    MAIOR           reduce using rule 27 (expr -> ID .)
+    MAIOR_IGUAL     reduce using rule 27 (expr -> ID .)
+    FIM             reduce using rule 27 (expr -> ID .)
+    VAR             reduce using rule 27 (expr -> ID .)
+    IMPRIMIR        reduce using rule 27 (expr -> ID .)
+    SERVICO         reduce using rule 27 (expr -> ID .)
+    SE              reduce using rule 27 (expr -> ID .)
+    REPITA          reduce using rule 27 (expr -> ID .)
+    SENAO           reduce using rule 27 (expr -> ID .)
+    ENTAO           reduce using rule 27 (expr -> ID .)
+    VEZES           reduce using rule 27 (expr -> ID .)
+    FPAR            reduce using rule 27 (expr -> ID .)
+    VIRGULA         reduce using rule 27 (expr -> ID .)
+
+
+state 17
+
+    (28) expr -> NUM .
+
+    MAIS            reduce using rule 28 (expr -> NUM .)
+    MENOS           reduce using rule 28 (expr -> NUM .)
+    MULT            reduce using rule 28 (expr -> NUM .)
+    DIV             reduce using rule 28 (expr -> NUM .)
+    IGUAL           reduce using rule 28 (expr -> NUM .)
+    DIFERENTE       reduce using rule 28 (expr -> NUM .)
+    MENOR           reduce using rule 28 (expr -> NUM .)
+    MENOR_IGUAL     reduce using rule 28 (expr -> NUM .)
+    MAIOR           reduce using rule 28 (expr -> NUM .)
+    MAIOR_IGUAL     reduce using rule 28 (expr -> NUM .)
+    FIM             reduce using rule 28 (expr -> NUM .)
+    VAR             reduce using rule 28 (expr -> NUM .)
+    IMPRIMIR        reduce using rule 28 (expr -> NUM .)
+    SERVICO         reduce using rule 28 (expr -> NUM .)
+    SE              reduce using rule 28 (expr -> NUM .)
+    REPITA          reduce using rule 28 (expr -> NUM .)
+    SENAO           reduce using rule 28 (expr -> NUM .)
+    ENTAO           reduce using rule 28 (expr -> NUM .)
+    VEZES           reduce using rule 28 (expr -> NUM .)
+    FPAR            reduce using rule 28 (expr -> NUM .)
+    VIRGULA         reduce using rule 28 (expr -> NUM .)
+
+
+state 18
+
+    (29) expr -> STR .
+
+    MAIS            reduce using rule 29 (expr -> STR .)
+    MENOS           reduce using rule 29 (expr -> STR .)
+    MULT            reduce using rule 29 (expr -> STR .)
+    DIV             reduce using rule 29 (expr -> STR .)
+    IGUAL           reduce using rule 29 (expr -> STR .)
+    DIFERENTE       reduce using rule 29 (expr -> STR .)
+    MENOR           reduce using rule 29 (expr -> STR .)
+    MENOR_IGUAL     reduce using rule 29 (expr -> STR .)
+    MAIOR           reduce using rule 29 (expr -> STR .)
+    MAIOR_IGUAL     reduce using rule 29 (expr -> STR .)
+    FIM             reduce using rule 29 (expr -> STR .)
+    VAR             reduce using rule 29 (expr -> STR .)
+    IMPRIMIR        reduce using rule 29 (expr -> STR .)
+    SERVICO         reduce using rule 29 (expr -> STR .)
+    SE              reduce using rule 29 (expr -> STR .)
+    REPITA          reduce using rule 29 (expr -> STR .)
+    SENAO           reduce using rule 29 (expr -> STR .)
+    ENTAO           reduce using rule 29 (expr -> STR .)
+    VEZES           reduce using rule 29 (expr -> STR .)
+    FPAR            reduce using rule 29 (expr -> STR .)
+    VIRGULA         reduce using rule 29 (expr -> STR .)
+
+
+state 19
+
+    (30) expr -> VERDADEIRO .
+
+    MAIS            reduce using rule 30 (expr -> VERDADEIRO .)
+    MENOS           reduce using rule 30 (expr -> VERDADEIRO .)
+    MULT            reduce using rule 30 (expr -> VERDADEIRO .)
+    DIV             reduce using rule 30 (expr -> VERDADEIRO .)
+    IGUAL           reduce using rule 30 (expr -> VERDADEIRO .)
+    DIFERENTE       reduce using rule 30 (expr -> VERDADEIRO .)
+    MENOR           reduce using rule 30 (expr -> VERDADEIRO .)
+    MENOR_IGUAL     reduce using rule 30 (expr -> VERDADEIRO .)
+    MAIOR           reduce using rule 30 (expr -> VERDADEIRO .)
+    MAIOR_IGUAL     reduce using rule 30 (expr -> VERDADEIRO .)
+    FIM             reduce using rule 30 (expr -> VERDADEIRO .)
+    VAR             reduce using rule 30 (expr -> VERDADEIRO .)
+    IMPRIMIR        reduce using rule 30 (expr -> VERDADEIRO .)
+    SERVICO         reduce using rule 30 (expr -> VERDADEIRO .)
+    SE              reduce using rule 30 (expr -> VERDADEIRO .)
+    REPITA          reduce using rule 30 (expr -> VERDADEIRO .)
+    SENAO           reduce using rule 30 (expr -> VERDADEIRO .)
+    ENTAO           reduce using rule 30 (expr -> VERDADEIRO .)
+    VEZES           reduce using rule 30 (expr -> VERDADEIRO .)
+    FPAR            reduce using rule 30 (expr -> VERDADEIRO .)
+    VIRGULA         reduce using rule 30 (expr -> VERDADEIRO .)
+
+
+state 20
+
+    (31) expr -> FALSO .
+
+    MAIS            reduce using rule 31 (expr -> FALSO .)
+    MENOS           reduce using rule 31 (expr -> FALSO .)
+    MULT            reduce using rule 31 (expr -> FALSO .)
+    DIV             reduce using rule 31 (expr -> FALSO .)
+    IGUAL           reduce using rule 31 (expr -> FALSO .)
+    DIFERENTE       reduce using rule 31 (expr -> FALSO .)
+    MENOR           reduce using rule 31 (expr -> FALSO .)
+    MENOR_IGUAL     reduce using rule 31 (expr -> FALSO .)
+    MAIOR           reduce using rule 31 (expr -> FALSO .)
+    MAIOR_IGUAL     reduce using rule 31 (expr -> FALSO .)
+    FIM             reduce using rule 31 (expr -> FALSO .)
+    VAR             reduce using rule 31 (expr -> FALSO .)
+    IMPRIMIR        reduce using rule 31 (expr -> FALSO .)
+    SERVICO         reduce using rule 31 (expr -> FALSO .)
+    SE              reduce using rule 31 (expr -> FALSO .)
+    REPITA          reduce using rule 31 (expr -> FALSO .)
+    SENAO           reduce using rule 31 (expr -> FALSO .)
+    ENTAO           reduce using rule 31 (expr -> FALSO .)
+    VEZES           reduce using rule 31 (expr -> FALSO .)
+    FPAR            reduce using rule 31 (expr -> FALSO .)
+    VIRGULA         reduce using rule 31 (expr -> FALSO .)
+
+
+state 21
+
+    (6) comando -> SERVICO ID . APAR argumentos_opc FPAR
+    (7) comando -> SERVICO ID . APAR argumentos_opc FPAR SETA ID
+
+    APAR            shift and go to state 37
+
+
+state 22
+
+    (8) comando -> SE expr . ENTAO comandos FIM
+    (9) comando -> SE expr . ENTAO comandos SENAO comandos FIM
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    ENTAO           shift and go to state 38
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 23
+
+    (10) comando -> REPITA expr . VEZES comandos FIM
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    VEZES           shift and go to state 39
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 24
+
+    (4) comando -> VAR ID ATRIB . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 40
+
+state 25
+
+    (15) expr -> expr MAIS . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 41
+
+state 26
+
+    (16) expr -> expr MENOS . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 42
+
+state 27
+
+    (17) expr -> expr MULT . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 43
+
+state 28
+
+    (18) expr -> expr DIV . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 44
+
+state 29
+
+    (19) expr -> expr IGUAL . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 45
+
+state 30
+
+    (20) expr -> expr DIFERENTE . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 46
+
+state 31
+
+    (21) expr -> expr MENOR . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 47
+
+state 32
+
+    (22) expr -> expr MENOR_IGUAL . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 48
+
+state 33
+
+    (23) expr -> expr MAIOR . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 49
+
+state 34
+
+    (24) expr -> expr MAIOR_IGUAL . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 50
+
+state 35
+
+    (25) expr -> MENOS expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    MAIS            reduce using rule 25 (expr -> MENOS expr .)
+    MENOS           reduce using rule 25 (expr -> MENOS expr .)
+    MULT            reduce using rule 25 (expr -> MENOS expr .)
+    DIV             reduce using rule 25 (expr -> MENOS expr .)
+    IGUAL           reduce using rule 25 (expr -> MENOS expr .)
+    DIFERENTE       reduce using rule 25 (expr -> MENOS expr .)
+    MENOR           reduce using rule 25 (expr -> MENOS expr .)
+    MENOR_IGUAL     reduce using rule 25 (expr -> MENOS expr .)
+    MAIOR           reduce using rule 25 (expr -> MENOS expr .)
+    MAIOR_IGUAL     reduce using rule 25 (expr -> MENOS expr .)
+    FIM             reduce using rule 25 (expr -> MENOS expr .)
+    VAR             reduce using rule 25 (expr -> MENOS expr .)
+    IMPRIMIR        reduce using rule 25 (expr -> MENOS expr .)
+    SERVICO         reduce using rule 25 (expr -> MENOS expr .)
+    SE              reduce using rule 25 (expr -> MENOS expr .)
+    REPITA          reduce using rule 25 (expr -> MENOS expr .)
+    SENAO           reduce using rule 25 (expr -> MENOS expr .)
+    ENTAO           reduce using rule 25 (expr -> MENOS expr .)
+    VEZES           reduce using rule 25 (expr -> MENOS expr .)
+    FPAR            reduce using rule 25 (expr -> MENOS expr .)
+    VIRGULA         reduce using rule 25 (expr -> MENOS expr .)
+
+  ! MAIS            [ shift and go to state 25 ]
+  ! MENOS           [ shift and go to state 26 ]
+  ! MULT            [ shift and go to state 27 ]
+  ! DIV             [ shift and go to state 28 ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 36
+
+    (26) expr -> APAR expr . FPAR
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    FPAR            shift and go to state 51
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 37
+
+    (6) comando -> SERVICO ID APAR . argumentos_opc FPAR
+    (7) comando -> SERVICO ID APAR . argumentos_opc FPAR SETA ID
+    (11) argumentos_opc -> .
+    (12) argumentos_opc -> . argumentos
+    (13) argumentos -> . expr
+    (14) argumentos -> . argumentos VIRGULA expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    FPAR            reduce using rule 11 (argumentos_opc -> .)
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    argumentos_opc                 shift and go to state 52
+    argumentos                     shift and go to state 53
+    expr                           shift and go to state 54
+
+state 38
+
+    (8) comando -> SE expr ENTAO . comandos FIM
+    (9) comando -> SE expr ENTAO . comandos SENAO comandos FIM
+    (2) comandos -> . comando
+    (3) comandos -> . comandos comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comandos                       shift and go to state 55
+    comando                        shift and go to state 4
+
+state 39
+
+    (10) comando -> REPITA expr VEZES . comandos FIM
+    (2) comandos -> . comando
+    (3) comandos -> . comandos comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comandos                       shift and go to state 56
+    comando                        shift and go to state 4
+
+state 40
+
+    (4) comando -> VAR ID ATRIB expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    FIM             reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    VAR             reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    IMPRIMIR        reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    SERVICO         reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    SE              reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    REPITA          reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    SENAO           reduce using rule 4 (comando -> VAR ID ATRIB expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 41
+
+    (15) expr -> expr MAIS expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    MAIS            reduce using rule 15 (expr -> expr MAIS expr .)
+    MENOS           reduce using rule 15 (expr -> expr MAIS expr .)
+    IGUAL           reduce using rule 15 (expr -> expr MAIS expr .)
+    DIFERENTE       reduce using rule 15 (expr -> expr MAIS expr .)
+    MENOR           reduce using rule 15 (expr -> expr MAIS expr .)
+    MENOR_IGUAL     reduce using rule 15 (expr -> expr MAIS expr .)
+    MAIOR           reduce using rule 15 (expr -> expr MAIS expr .)
+    MAIOR_IGUAL     reduce using rule 15 (expr -> expr MAIS expr .)
+    FIM             reduce using rule 15 (expr -> expr MAIS expr .)
+    VAR             reduce using rule 15 (expr -> expr MAIS expr .)
+    IMPRIMIR        reduce using rule 15 (expr -> expr MAIS expr .)
+    SERVICO         reduce using rule 15 (expr -> expr MAIS expr .)
+    SE              reduce using rule 15 (expr -> expr MAIS expr .)
+    REPITA          reduce using rule 15 (expr -> expr MAIS expr .)
+    SENAO           reduce using rule 15 (expr -> expr MAIS expr .)
+    ENTAO           reduce using rule 15 (expr -> expr MAIS expr .)
+    VEZES           reduce using rule 15 (expr -> expr MAIS expr .)
+    FPAR            reduce using rule 15 (expr -> expr MAIS expr .)
+    VIRGULA         reduce using rule 15 (expr -> expr MAIS expr .)
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MULT            [ reduce using rule 15 (expr -> expr MAIS expr .) ]
+  ! DIV             [ reduce using rule 15 (expr -> expr MAIS expr .) ]
+  ! MAIS            [ shift and go to state 25 ]
+  ! MENOS           [ shift and go to state 26 ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 42
+
+    (16) expr -> expr MENOS expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    MAIS            reduce using rule 16 (expr -> expr MENOS expr .)
+    MENOS           reduce using rule 16 (expr -> expr MENOS expr .)
+    IGUAL           reduce using rule 16 (expr -> expr MENOS expr .)
+    DIFERENTE       reduce using rule 16 (expr -> expr MENOS expr .)
+    MENOR           reduce using rule 16 (expr -> expr MENOS expr .)
+    MENOR_IGUAL     reduce using rule 16 (expr -> expr MENOS expr .)
+    MAIOR           reduce using rule 16 (expr -> expr MENOS expr .)
+    MAIOR_IGUAL     reduce using rule 16 (expr -> expr MENOS expr .)
+    FIM             reduce using rule 16 (expr -> expr MENOS expr .)
+    VAR             reduce using rule 16 (expr -> expr MENOS expr .)
+    IMPRIMIR        reduce using rule 16 (expr -> expr MENOS expr .)
+    SERVICO         reduce using rule 16 (expr -> expr MENOS expr .)
+    SE              reduce using rule 16 (expr -> expr MENOS expr .)
+    REPITA          reduce using rule 16 (expr -> expr MENOS expr .)
+    SENAO           reduce using rule 16 (expr -> expr MENOS expr .)
+    ENTAO           reduce using rule 16 (expr -> expr MENOS expr .)
+    VEZES           reduce using rule 16 (expr -> expr MENOS expr .)
+    FPAR            reduce using rule 16 (expr -> expr MENOS expr .)
+    VIRGULA         reduce using rule 16 (expr -> expr MENOS expr .)
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MULT            [ reduce using rule 16 (expr -> expr MENOS expr .) ]
+  ! DIV             [ reduce using rule 16 (expr -> expr MENOS expr .) ]
+  ! MAIS            [ shift and go to state 25 ]
+  ! MENOS           [ shift and go to state 26 ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 43
+
+    (17) expr -> expr MULT expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    MAIS            reduce using rule 17 (expr -> expr MULT expr .)
+    MENOS           reduce using rule 17 (expr -> expr MULT expr .)
+    MULT            reduce using rule 17 (expr -> expr MULT expr .)
+    DIV             reduce using rule 17 (expr -> expr MULT expr .)
+    IGUAL           reduce using rule 17 (expr -> expr MULT expr .)
+    DIFERENTE       reduce using rule 17 (expr -> expr MULT expr .)
+    MENOR           reduce using rule 17 (expr -> expr MULT expr .)
+    MENOR_IGUAL     reduce using rule 17 (expr -> expr MULT expr .)
+    MAIOR           reduce using rule 17 (expr -> expr MULT expr .)
+    MAIOR_IGUAL     reduce using rule 17 (expr -> expr MULT expr .)
+    FIM             reduce using rule 17 (expr -> expr MULT expr .)
+    VAR             reduce using rule 17 (expr -> expr MULT expr .)
+    IMPRIMIR        reduce using rule 17 (expr -> expr MULT expr .)
+    SERVICO         reduce using rule 17 (expr -> expr MULT expr .)
+    SE              reduce using rule 17 (expr -> expr MULT expr .)
+    REPITA          reduce using rule 17 (expr -> expr MULT expr .)
+    SENAO           reduce using rule 17 (expr -> expr MULT expr .)
+    ENTAO           reduce using rule 17 (expr -> expr MULT expr .)
+    VEZES           reduce using rule 17 (expr -> expr MULT expr .)
+    FPAR            reduce using rule 17 (expr -> expr MULT expr .)
+    VIRGULA         reduce using rule 17 (expr -> expr MULT expr .)
+
+  ! MAIS            [ shift and go to state 25 ]
+  ! MENOS           [ shift and go to state 26 ]
+  ! MULT            [ shift and go to state 27 ]
+  ! DIV             [ shift and go to state 28 ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 44
+
+    (18) expr -> expr DIV expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    MAIS            reduce using rule 18 (expr -> expr DIV expr .)
+    MENOS           reduce using rule 18 (expr -> expr DIV expr .)
+    MULT            reduce using rule 18 (expr -> expr DIV expr .)
+    DIV             reduce using rule 18 (expr -> expr DIV expr .)
+    IGUAL           reduce using rule 18 (expr -> expr DIV expr .)
+    DIFERENTE       reduce using rule 18 (expr -> expr DIV expr .)
+    MENOR           reduce using rule 18 (expr -> expr DIV expr .)
+    MENOR_IGUAL     reduce using rule 18 (expr -> expr DIV expr .)
+    MAIOR           reduce using rule 18 (expr -> expr DIV expr .)
+    MAIOR_IGUAL     reduce using rule 18 (expr -> expr DIV expr .)
+    FIM             reduce using rule 18 (expr -> expr DIV expr .)
+    VAR             reduce using rule 18 (expr -> expr DIV expr .)
+    IMPRIMIR        reduce using rule 18 (expr -> expr DIV expr .)
+    SERVICO         reduce using rule 18 (expr -> expr DIV expr .)
+    SE              reduce using rule 18 (expr -> expr DIV expr .)
+    REPITA          reduce using rule 18 (expr -> expr DIV expr .)
+    SENAO           reduce using rule 18 (expr -> expr DIV expr .)
+    ENTAO           reduce using rule 18 (expr -> expr DIV expr .)
+    VEZES           reduce using rule 18 (expr -> expr DIV expr .)
+    FPAR            reduce using rule 18 (expr -> expr DIV expr .)
+    VIRGULA         reduce using rule 18 (expr -> expr DIV expr .)
+
+  ! MAIS            [ shift and go to state 25 ]
+  ! MENOS           [ shift and go to state 26 ]
+  ! MULT            [ shift and go to state 27 ]
+  ! DIV             [ shift and go to state 28 ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 45
+
+    (19) expr -> expr IGUAL expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 19 (expr -> expr IGUAL expr .)
+    DIFERENTE       reduce using rule 19 (expr -> expr IGUAL expr .)
+    MENOR           reduce using rule 19 (expr -> expr IGUAL expr .)
+    MENOR_IGUAL     reduce using rule 19 (expr -> expr IGUAL expr .)
+    MAIOR           reduce using rule 19 (expr -> expr IGUAL expr .)
+    MAIOR_IGUAL     reduce using rule 19 (expr -> expr IGUAL expr .)
+    FIM             reduce using rule 19 (expr -> expr IGUAL expr .)
+    VAR             reduce using rule 19 (expr -> expr IGUAL expr .)
+    IMPRIMIR        reduce using rule 19 (expr -> expr IGUAL expr .)
+    SERVICO         reduce using rule 19 (expr -> expr IGUAL expr .)
+    SE              reduce using rule 19 (expr -> expr IGUAL expr .)
+    REPITA          reduce using rule 19 (expr -> expr IGUAL expr .)
+    SENAO           reduce using rule 19 (expr -> expr IGUAL expr .)
+    ENTAO           reduce using rule 19 (expr -> expr IGUAL expr .)
+    VEZES           reduce using rule 19 (expr -> expr IGUAL expr .)
+    FPAR            reduce using rule 19 (expr -> expr IGUAL expr .)
+    VIRGULA         reduce using rule 19 (expr -> expr IGUAL expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 19 (expr -> expr IGUAL expr .) ]
+  ! MENOS           [ reduce using rule 19 (expr -> expr IGUAL expr .) ]
+  ! MULT            [ reduce using rule 19 (expr -> expr IGUAL expr .) ]
+  ! DIV             [ reduce using rule 19 (expr -> expr IGUAL expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 46
+
+    (20) expr -> expr DIFERENTE expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    DIFERENTE       reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    MENOR           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    MENOR_IGUAL     reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    MAIOR           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    MAIOR_IGUAL     reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    FIM             reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    VAR             reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    IMPRIMIR        reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    SERVICO         reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    SE              reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    REPITA          reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    SENAO           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    ENTAO           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    VEZES           reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    FPAR            reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    VIRGULA         reduce using rule 20 (expr -> expr DIFERENTE expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 20 (expr -> expr DIFERENTE expr .) ]
+  ! MENOS           [ reduce using rule 20 (expr -> expr DIFERENTE expr .) ]
+  ! MULT            [ reduce using rule 20 (expr -> expr DIFERENTE expr .) ]
+  ! DIV             [ reduce using rule 20 (expr -> expr DIFERENTE expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 47
+
+    (21) expr -> expr MENOR expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 21 (expr -> expr MENOR expr .)
+    DIFERENTE       reduce using rule 21 (expr -> expr MENOR expr .)
+    MENOR           reduce using rule 21 (expr -> expr MENOR expr .)
+    MENOR_IGUAL     reduce using rule 21 (expr -> expr MENOR expr .)
+    MAIOR           reduce using rule 21 (expr -> expr MENOR expr .)
+    MAIOR_IGUAL     reduce using rule 21 (expr -> expr MENOR expr .)
+    FIM             reduce using rule 21 (expr -> expr MENOR expr .)
+    VAR             reduce using rule 21 (expr -> expr MENOR expr .)
+    IMPRIMIR        reduce using rule 21 (expr -> expr MENOR expr .)
+    SERVICO         reduce using rule 21 (expr -> expr MENOR expr .)
+    SE              reduce using rule 21 (expr -> expr MENOR expr .)
+    REPITA          reduce using rule 21 (expr -> expr MENOR expr .)
+    SENAO           reduce using rule 21 (expr -> expr MENOR expr .)
+    ENTAO           reduce using rule 21 (expr -> expr MENOR expr .)
+    VEZES           reduce using rule 21 (expr -> expr MENOR expr .)
+    FPAR            reduce using rule 21 (expr -> expr MENOR expr .)
+    VIRGULA         reduce using rule 21 (expr -> expr MENOR expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 21 (expr -> expr MENOR expr .) ]
+  ! MENOS           [ reduce using rule 21 (expr -> expr MENOR expr .) ]
+  ! MULT            [ reduce using rule 21 (expr -> expr MENOR expr .) ]
+  ! DIV             [ reduce using rule 21 (expr -> expr MENOR expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 48
+
+    (22) expr -> expr MENOR_IGUAL expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    DIFERENTE       reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    MENOR           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    MENOR_IGUAL     reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    MAIOR           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    MAIOR_IGUAL     reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    FIM             reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    VAR             reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    IMPRIMIR        reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    SERVICO         reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    SE              reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    REPITA          reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    SENAO           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    ENTAO           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    VEZES           reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    FPAR            reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    VIRGULA         reduce using rule 22 (expr -> expr MENOR_IGUAL expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 22 (expr -> expr MENOR_IGUAL expr .) ]
+  ! MENOS           [ reduce using rule 22 (expr -> expr MENOR_IGUAL expr .) ]
+  ! MULT            [ reduce using rule 22 (expr -> expr MENOR_IGUAL expr .) ]
+  ! DIV             [ reduce using rule 22 (expr -> expr MENOR_IGUAL expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 49
+
+    (23) expr -> expr MAIOR expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 23 (expr -> expr MAIOR expr .)
+    DIFERENTE       reduce using rule 23 (expr -> expr MAIOR expr .)
+    MENOR           reduce using rule 23 (expr -> expr MAIOR expr .)
+    MENOR_IGUAL     reduce using rule 23 (expr -> expr MAIOR expr .)
+    MAIOR           reduce using rule 23 (expr -> expr MAIOR expr .)
+    MAIOR_IGUAL     reduce using rule 23 (expr -> expr MAIOR expr .)
+    FIM             reduce using rule 23 (expr -> expr MAIOR expr .)
+    VAR             reduce using rule 23 (expr -> expr MAIOR expr .)
+    IMPRIMIR        reduce using rule 23 (expr -> expr MAIOR expr .)
+    SERVICO         reduce using rule 23 (expr -> expr MAIOR expr .)
+    SE              reduce using rule 23 (expr -> expr MAIOR expr .)
+    REPITA          reduce using rule 23 (expr -> expr MAIOR expr .)
+    SENAO           reduce using rule 23 (expr -> expr MAIOR expr .)
+    ENTAO           reduce using rule 23 (expr -> expr MAIOR expr .)
+    VEZES           reduce using rule 23 (expr -> expr MAIOR expr .)
+    FPAR            reduce using rule 23 (expr -> expr MAIOR expr .)
+    VIRGULA         reduce using rule 23 (expr -> expr MAIOR expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 23 (expr -> expr MAIOR expr .) ]
+  ! MENOS           [ reduce using rule 23 (expr -> expr MAIOR expr .) ]
+  ! MULT            [ reduce using rule 23 (expr -> expr MAIOR expr .) ]
+  ! DIV             [ reduce using rule 23 (expr -> expr MAIOR expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 50
+
+    (24) expr -> expr MAIOR_IGUAL expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    IGUAL           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    DIFERENTE       reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    MENOR           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    MENOR_IGUAL     reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    MAIOR           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    MAIOR_IGUAL     reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    FIM             reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    VAR             reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    IMPRIMIR        reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    SERVICO         reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    SE              reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    REPITA          reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    SENAO           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    ENTAO           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    VEZES           reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    FPAR            reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    VIRGULA         reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+
+  ! MAIS            [ reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .) ]
+  ! MENOS           [ reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .) ]
+  ! MULT            [ reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .) ]
+  ! DIV             [ reduce using rule 24 (expr -> expr MAIOR_IGUAL expr .) ]
+  ! IGUAL           [ shift and go to state 29 ]
+  ! DIFERENTE       [ shift and go to state 30 ]
+  ! MENOR           [ shift and go to state 31 ]
+  ! MENOR_IGUAL     [ shift and go to state 32 ]
+  ! MAIOR           [ shift and go to state 33 ]
+  ! MAIOR_IGUAL     [ shift and go to state 34 ]
+
+
+state 51
+
+    (26) expr -> APAR expr FPAR .
+
+    MAIS            reduce using rule 26 (expr -> APAR expr FPAR .)
+    MENOS           reduce using rule 26 (expr -> APAR expr FPAR .)
+    MULT            reduce using rule 26 (expr -> APAR expr FPAR .)
+    DIV             reduce using rule 26 (expr -> APAR expr FPAR .)
+    IGUAL           reduce using rule 26 (expr -> APAR expr FPAR .)
+    DIFERENTE       reduce using rule 26 (expr -> APAR expr FPAR .)
+    MENOR           reduce using rule 26 (expr -> APAR expr FPAR .)
+    MENOR_IGUAL     reduce using rule 26 (expr -> APAR expr FPAR .)
+    MAIOR           reduce using rule 26 (expr -> APAR expr FPAR .)
+    MAIOR_IGUAL     reduce using rule 26 (expr -> APAR expr FPAR .)
+    FIM             reduce using rule 26 (expr -> APAR expr FPAR .)
+    VAR             reduce using rule 26 (expr -> APAR expr FPAR .)
+    IMPRIMIR        reduce using rule 26 (expr -> APAR expr FPAR .)
+    SERVICO         reduce using rule 26 (expr -> APAR expr FPAR .)
+    SE              reduce using rule 26 (expr -> APAR expr FPAR .)
+    REPITA          reduce using rule 26 (expr -> APAR expr FPAR .)
+    SENAO           reduce using rule 26 (expr -> APAR expr FPAR .)
+    ENTAO           reduce using rule 26 (expr -> APAR expr FPAR .)
+    VEZES           reduce using rule 26 (expr -> APAR expr FPAR .)
+    FPAR            reduce using rule 26 (expr -> APAR expr FPAR .)
+    VIRGULA         reduce using rule 26 (expr -> APAR expr FPAR .)
+
+
+state 52
+
+    (6) comando -> SERVICO ID APAR argumentos_opc . FPAR
+    (7) comando -> SERVICO ID APAR argumentos_opc . FPAR SETA ID
+
+    FPAR            shift and go to state 57
+
+
+state 53
+
+    (12) argumentos_opc -> argumentos .
+    (14) argumentos -> argumentos . VIRGULA expr
+
+    FPAR            reduce using rule 12 (argumentos_opc -> argumentos .)
+    VIRGULA         shift and go to state 58
+
+
+state 54
+
+    (13) argumentos -> expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    VIRGULA         reduce using rule 13 (argumentos -> expr .)
+    FPAR            reduce using rule 13 (argumentos -> expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 55
+
+    (8) comando -> SE expr ENTAO comandos . FIM
+    (9) comando -> SE expr ENTAO comandos . SENAO comandos FIM
+    (3) comandos -> comandos . comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    FIM             shift and go to state 59
+    SENAO           shift and go to state 60
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comando                        shift and go to state 11
+
+state 56
+
+    (10) comando -> REPITA expr VEZES comandos . FIM
+    (3) comandos -> comandos . comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    FIM             shift and go to state 61
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comando                        shift and go to state 11
+
+state 57
+
+    (6) comando -> SERVICO ID APAR argumentos_opc FPAR .
+    (7) comando -> SERVICO ID APAR argumentos_opc FPAR . SETA ID
+
+    FIM             reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    VAR             reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    IMPRIMIR        reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    SERVICO         reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    SE              reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    REPITA          reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    SENAO           reduce using rule 6 (comando -> SERVICO ID APAR argumentos_opc FPAR .)
+    SETA            shift and go to state 62
+
+
+state 58
+
+    (14) argumentos -> argumentos VIRGULA . expr
+    (15) expr -> . expr MAIS expr
+    (16) expr -> . expr MENOS expr
+    (17) expr -> . expr MULT expr
+    (18) expr -> . expr DIV expr
+    (19) expr -> . expr IGUAL expr
+    (20) expr -> . expr DIFERENTE expr
+    (21) expr -> . expr MENOR expr
+    (22) expr -> . expr MENOR_IGUAL expr
+    (23) expr -> . expr MAIOR expr
+    (24) expr -> . expr MAIOR_IGUAL expr
+    (25) expr -> . MENOS expr
+    (26) expr -> . APAR expr FPAR
+    (27) expr -> . ID
+    (28) expr -> . NUM
+    (29) expr -> . STR
+    (30) expr -> . VERDADEIRO
+    (31) expr -> . FALSO
+
+    MENOS           shift and go to state 14
+    APAR            shift and go to state 15
+    ID              shift and go to state 16
+    NUM             shift and go to state 17
+    STR             shift and go to state 18
+    VERDADEIRO      shift and go to state 19
+    FALSO           shift and go to state 20
+
+    expr                           shift and go to state 63
+
+state 59
+
+    (8) comando -> SE expr ENTAO comandos FIM .
+
+    FIM             reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    VAR             reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    IMPRIMIR        reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    SERVICO         reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    SE              reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    REPITA          reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+    SENAO           reduce using rule 8 (comando -> SE expr ENTAO comandos FIM .)
+
+
+state 60
+
+    (9) comando -> SE expr ENTAO comandos SENAO . comandos FIM
+    (2) comandos -> . comando
+    (3) comandos -> . comandos comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comandos                       shift and go to state 64
+    comando                        shift and go to state 4
+
+state 61
+
+    (10) comando -> REPITA expr VEZES comandos FIM .
+
+    FIM             reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    VAR             reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    IMPRIMIR        reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    SERVICO         reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    SE              reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    REPITA          reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+    SENAO           reduce using rule 10 (comando -> REPITA expr VEZES comandos FIM .)
+
+
+state 62
+
+    (7) comando -> SERVICO ID APAR argumentos_opc FPAR SETA . ID
+
+    ID              shift and go to state 65
+
+
+state 63
+
+    (14) argumentos -> argumentos VIRGULA expr .
+    (15) expr -> expr . MAIS expr
+    (16) expr -> expr . MENOS expr
+    (17) expr -> expr . MULT expr
+    (18) expr -> expr . DIV expr
+    (19) expr -> expr . IGUAL expr
+    (20) expr -> expr . DIFERENTE expr
+    (21) expr -> expr . MENOR expr
+    (22) expr -> expr . MENOR_IGUAL expr
+    (23) expr -> expr . MAIOR expr
+    (24) expr -> expr . MAIOR_IGUAL expr
+
+    VIRGULA         reduce using rule 14 (argumentos -> argumentos VIRGULA expr .)
+    FPAR            reduce using rule 14 (argumentos -> argumentos VIRGULA expr .)
+    MAIS            shift and go to state 25
+    MENOS           shift and go to state 26
+    MULT            shift and go to state 27
+    DIV             shift and go to state 28
+    IGUAL           shift and go to state 29
+    DIFERENTE       shift and go to state 30
+    MENOR           shift and go to state 31
+    MENOR_IGUAL     shift and go to state 32
+    MAIOR           shift and go to state 33
+    MAIOR_IGUAL     shift and go to state 34
+
+
+state 64
+
+    (9) comando -> SE expr ENTAO comandos SENAO comandos . FIM
+    (3) comandos -> comandos . comando
+    (4) comando -> . VAR ID ATRIB expr
+    (5) comando -> . IMPRIMIR expr
+    (6) comando -> . SERVICO ID APAR argumentos_opc FPAR
+    (7) comando -> . SERVICO ID APAR argumentos_opc FPAR SETA ID
+    (8) comando -> . SE expr ENTAO comandos FIM
+    (9) comando -> . SE expr ENTAO comandos SENAO comandos FIM
+    (10) comando -> . REPITA expr VEZES comandos FIM
+
+    FIM             shift and go to state 66
+    VAR             shift and go to state 5
+    IMPRIMIR        shift and go to state 6
+    SERVICO         shift and go to state 7
+    SE              shift and go to state 8
+    REPITA          shift and go to state 9
+
+    comando                        shift and go to state 11
+
+state 65
+
+    (7) comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .
+
+    FIM             reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    VAR             reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    IMPRIMIR        reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    SERVICO         reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    SE              reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    REPITA          reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+    SENAO           reduce using rule 7 (comando -> SERVICO ID APAR argumentos_opc FPAR SETA ID .)
+
+
+state 66
+
+    (9) comando -> SE expr ENTAO comandos SENAO comandos FIM .
+
+    FIM             reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    VAR             reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    IMPRIMIR        reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    SERVICO         reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    SE              reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    REPITA          reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+    SENAO           reduce using rule 9 (comando -> SE expr ENTAO comandos SENAO comandos FIM .)
+

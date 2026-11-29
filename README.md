@@ -6,21 +6,24 @@
 ---
 
 ## Integrante
-- **Nome:** Cristiano Ferreira De Mattos 
+- **Nome:** Cristiano Ferreira De Mattos
+- **Matrícula:** 2320397
 
 ---
 
 ## 1. Descrição do Projeto
-Desenvolvimento do front-end de um compilador/transpilador para a linguagem **OrqLang**, uma DSL voltada à orquestração de tarefas e serviços. O programa realiza as etapas de:
-1. **Análise Léxica (Lexer):** Reconhecimento de tokens, literais, identificadores, palavras reservadas e comentários.
-2. **Análise Sintática (Parser):** Reconhecimento estrutural baseado na gramática formal com tratamento de precedência de operadores e blocos.
-3. **Geração de Código (Transpilação):** Tradução dirigida para Python executável, utilizando as funções auxiliares fornecidas pelo pacote `runtime.servicos`.
+Front-end de um compilador (transpilador) para a linguagem **OrqLang**, uma DSL de orquestração de tarefas e serviços. Um arquivo `.orq` é convertido em um programa Python executável que usa as funções de `runtime.servicos`.
 
-Fluxo de execução:
+Implementado em Python com **PLY** (Python Lex-Yacc):
+
+1. **Análise léxica** — [src/lexer.py](src/lexer.py): tokens, palavras reservadas, números inteiros/decimais, strings, comentários `#` e detecção de caracteres ilegais.
+2. **Análise sintática** — [src/parser.py](src/parser.py): parser LALR que constrói uma AST (tuplas Python), com precedência de operadores e blocos aninhados.
+3. **Geração de código** — [src/codegen.py](src/codegen.py): percorre a AST e emite Python com indentação correta.
+
 ```
 arquivo.orq ──► [ Lexer ──► Parser ──► Gerador ] ──► arquivo.py
-                                                           │
-                                                   runtime.servicos
+                                                         │
+                                                 runtime.servicos
 ```
 
 ---
@@ -28,20 +31,25 @@ arquivo.orq ──► [ Lexer ──► Parser ──► Gerador ] ──► arq
 ## 2. Estrutura do Repositório
 ```text
 TrabalhoAnalisadoresG2/
-├── docs/           # Relatório final, gramática formal, decisões de design e limitações
-├── exemplos/       # Arquivos .orq de demonstração (fornecidos no orqlang-kit)
-├── runtime/        # Módulos Python de suporte (servicos.py, orqlang_runtime.py)
-├── saidas/         # Arquivos .py gerados durante a transpilação
-├── src/            # Código-fonte do transpilador (lexer, parser, gerador de código)
-├── testes/         # Casos de teste (.orq) e saídas esperadas (*.esperado.txt)
-└── README.md       # Documentação principal e instruções de uso
+├── docs/        # Relatório e catálogo de serviços (servicos.md)
+├── exemplos/    # Programas .orq válidos (fornecidos no orqlang-kit)
+├── runtime/     # Biblioteca do professor: servicos.py, orqlang_runtime.py
+├── saidas/      # Arquivos .py gerados pelo transpilador
+├── src/
+│   ├── lexer.py     # Analisador léxico
+│   ├── parser.py    # Analisador sintático (gera a AST)
+│   ├── codegen.py   # Gerador de código Python
+│   ├── main.py      # Ponto de entrada (CLI do transpilador)
+│   └── testar.py    # Bateria de testes automatizados
+├── testes/      # Saídas esperadas (*.esperado.txt) e programas inválidos
+├── Makefile     # Atalhos para compilar, testar e limpar
+└── README.md
 ```
 
 ---
 
-## 3. Gramática Formal (EBNF)
+## 3. Gramática (EBNF)
 
-### 3.1 Gramática Base
 ```ebnf
 programa    ::= INICIO comandos FIM
 comandos    ::= comando { comando }
@@ -50,68 +58,108 @@ comando     ::= VAR ID = expr
               | IMPRIMIR expr
               | SE expr ENTAO comandos [ SENAO comandos ] FIM
               | REPITA expr VEZES comandos FIM
-              | PARALELO chamadas FIM
-
 argumentos  ::= expr { , expr }
-chamadas    ::= SERVICO ID ( [ argumentos ] ) -> ID { SERVICO ID ( [ argumentos ] ) -> ID }
+
+expr        ::= expr ( == | != | < | <= | > | >= ) expr     (não associativo)
+              | expr ( + | - ) expr
+              | expr ( * | / ) expr
+              | - expr
+              | ( expr )
+              | ID | NUM | STR | VERDADEIRO | FALSO
 ```
 
-### 3.2 Precedência e Associatividade de Operadores
-| Nível | Ordem / Precedência | Operadores | Associatividade |
-| :---: | :--- | :--- | :---: |
-| **1** | Mais Baixa | Comparações: `==`, `!=`, `<`, `<=`, `>`, `>=` | Não encadeada |
-| **2** | Soma e Subtração | `+`, `-` | À esquerda |
-| **3** | Multiplicação e Divisão | `*`, `/` | À esquerda |
-| **4** | Menos Unário | `-` (ex.: `-5`, `-x`) | À direita |
-| **5** | Mais Alta (Átomos) | `NUM`, `STR`, `ID`, `VERDADEIRO`, `FALSO`, `( expr )` | — |
+### Precedência de operadores (da menor para a maior)
+| Nível | Operadores | Associatividade |
+| :---: | :--- | :---: |
+| 1 | `==` `!=` `<` `<=` `>` `>=` | não associativo (rejeita `1 < x < 10`) |
+| 2 | `+` `-` | esquerda |
+| 3 | `*` `/` | esquerda |
+| 4 | `-` unário | direita |
+| 5 | valores, variáveis e `( expr )` | — |
+
+> **Bônus `PARALELO`:** ainda não implementado — o exemplo `exemplos/06_paralelo_bonus.orq` é rejeitado.
 
 ---
 
-## 4. Instruções de Instalação e Execução
+## 4. Instalação e Execução
 
 ### 4.1 Pré-requisitos
-- Python 3.10+ instalado.
-- Dependências da ferramenta de análise sintática (ex.: PLY):
+- Python **3.10+** (o gerador usa `match`/`case`).
+- PLY:
   ```bash
   pip install ply
   ```
 
-### 4.2 Execução do Transpilador
-Para transpilar um arquivo `.orq` para Python:
+> **Windows:** se `python`/`pip` não forem reconhecidos (ou abrirem a Microsoft Store), adicione ao `PATH` a pasta do Python e sua subpasta `Scripts`, ou desative os aliases em *Configurações → Aplicativos → Aliases de execução de aplicativos*.
+
+### 4.2 Transpilar um programa
+Execute **a partir da raiz do projeto**:
 ```bash
-python -m src.main caminho/para/arquivo.orq -o saidas/programa.py
+python src/main.py exemplos/02_loja.orq
+```
+Gera `saidas/02_loja.py`. Opções:
+
+| Opção | Descrição |
+| :--- | :--- |
+| `-o ARQUIVO`, `--saida ARQUIVO` | define o caminho do `.py` gerado (padrão: `saidas/<nome>.py`) |
+| `-x`, `--executar` | executa o programa logo após gerar |
+
+Exemplo — transpilar e executar de uma vez:
+```bash
+python src/main.py exemplos/02_loja.orq --executar
+```
+Saída:
+```
+PEDIDO: Ana - R$ 180.00
+180.0
 ```
 
-### 4.3 Execução do Código Gerado
-O código gerado deve ser executado com a raiz do projeto no `PYTHONPATH`:
+Se houver erro léxico ou sintático, a mensagem indica **linha e token**, nenhum `.py` é gerado e o processo termina com código `1`:
+```
+Erro sintático na linha 3: token inesperado '->' (SETA)
+Compilação abortada: 1 erro(s) em 'programa.orq'.
+```
+
+### 4.3 Executar manualmente o código gerado
+O `.py` gerado faz `from runtime.servicos import *`, portanto a raiz do projeto precisa estar no `PYTHONPATH`:
 ```bash
 # Linux / macOS
-export PYTHONPATH=.
-python saidas/programa.py
-
+PYTHONPATH=. python saidas/02_loja.py
+```
+```powershell
 # Windows (PowerShell)
-$env:PYTHONPATH="."
-python saidas/programa.py
+$env:PYTHONPATH = "."
+python saidas/02_loja.py
 ```
 
 ---
 
-## 5. Casos de Teste e Validação
-A pasta `testes/` contém conjuntos de validação:
-- Casos válidos com saída esperada em `testes/<nome>.esperado.txt`.
-- Casos inválidos para validação de erros léxicos e sintáticos (falta de delimitador `FIM`, ausência de `ENTAO`, operadores sem operandos, caracteres ilegais, etc.).
-
-Para rodar a bateria de testes automatizados:
+## 5. Testes
 ```bash
-python -m unittest discover -s testes
+python src/testar.py
+```
+O script:
+- transpila cada `exemplos/*.orq`, executa o Python gerado e compara a saída com `testes/<nome>.esperado.txt`;
+- verifica que cada programa inválido (blocos de `testes/invalidos.orq.txt` e arquivos `testes/*.orq`) é **rejeitado**.
+
+Testes da biblioteca de serviços fornecida:
+```bash
+python -m unittest testes.test_servicos
 ```
 
 ---
 
-## 6. Critérios de Avaliação
-- **Análise Léxica (15%):** Tratamento de tokens, palavras-chave, literais, comentários e erros léxicos.
-- **Análise Sintática e Extensões (30%):** Precedência de operadores, condicionais (`SE/SENAO`), repetição (`REPITA`) e reatribuição.
-- **Geração de Código Python (25%):** Indentação correta, chamadas de serviço, `print` e preservação semântica.
-- **Testes e Tratamento de Erros (20%):** Aprovação nos exemplos e rejeição adequada de programas inválidos.
-- **Relatório e Documentação (10%):** Clareza das decisões de implementação e gramática.
-- **Bônus (+10%):** Suporte ao bloco `PARALELO` com validação de variáveis de saída distintas.
+## 6. Makefile (opcional)
+Atalhos para quem tem `make` (Linux/macOS, ou Git Bash/WSL no Windows):
+
+| Comando | Ação |
+| :--- | :--- |
+| `make install` | instala o PLY |
+| `make compilar ARQ=exemplos/02_loja.orq` | transpila um arquivo |
+| `make rodar ARQ=exemplos/02_loja.orq` | transpila e executa |
+| `make exemplos` | transpila todos os exemplos |
+| `make test` | roda `src/testar.py` |
+| `make test-servicos` | roda os testes da biblioteca |
+| `make clean` | remove `__pycache__`, `saidas/*.py`, `parsetab.py` e `parser.out` |
+
+Use `make PYTHON=py ...` se o comando do Python no seu sistema não for `python`.
