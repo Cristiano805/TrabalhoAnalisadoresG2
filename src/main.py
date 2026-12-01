@@ -3,7 +3,6 @@ import os
 import subprocess
 import sys
 
-# Garante que os módulos de src/ sejam encontrados mesmo rodando de outra pasta
 DIR_SRC = os.path.dirname(os.path.abspath(__file__))
 DIR_RAIZ = os.path.dirname(DIR_SRC)
 if DIR_SRC not in sys.path:
@@ -15,7 +14,6 @@ from codegen import gerar_codigo
 
 
 def transpilar(codigo_orq):
-    """Recebe o código-fonte OrqLang e devolve (codigo_python, erros)."""
     # Reinicia o estado global entre compilações
     modulo_lexer.erros_lexicos.clear()
     modulo_parser.erros_sintaticos.clear()
@@ -61,7 +59,6 @@ def main():
 
     codigo_py, erros = transpilar(codigo)
     if erros:
-        # As mensagens detalhadas já são impressas pelo lexer/parser
         print(f"Compilação abortada: {len(erros)} erro(s) em '{args.entrada}'.", file=sys.stderr)
         return 1
 

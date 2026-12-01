@@ -1,16 +1,3 @@
-"""
-Executa a bateria de testes do transpilador.
-
-Programas VÁLIDOS (devem compilar, executar e produzir a saída esperada):
-  - exemplos/<nome>.orq        -> saída esperada em testes/<nome>.esperado.txt
-  - testes/validos/<nome>.orq  -> saída esperada em testes/validos/<nome>.esperado.txt
-
-Programas INVÁLIDOS (devem ser REJEITADOS pelo compilador):
-  - cada bloco de testes/invalidos.orq.txt (separados por linhas "# N: descrição")
-  - testes/invalidos/*.orq
-
-Uso: python src/testar.py
-"""
 import glob
 import os
 import re
@@ -22,11 +9,11 @@ DIR_RAIZ = os.path.dirname(DIR_SRC)
 DIR_TESTES = os.path.join(DIR_RAIZ, "testes")
 sys.path.insert(0, DIR_SRC)
 
-from main import transpilar  # noqa: E402
+from main import transpilar 
 
 
 def normalizar(texto):
-    # Alguns .esperado.txt do professor usam "\n" literal em vez de quebra de linha real
+    # Tirar o "\n" 
     return texto.replace("\\n", "\n").replace("\r\n", "\n").strip()
 
 
@@ -38,7 +25,7 @@ def rodar_python(codigo_py):
     return r.returncode, r.stdout, r.stderr
 
 
-# ---------------------------------------------------------------- válidos
+# Casos válidos
 
 def casos_validos():
     """Gera pares (caminho_orq, caminho_esperado)."""
@@ -85,7 +72,7 @@ def testar_validos():
     return ok, falhas
 
 
-# -------------------------------------------------------------- inválidos
+# Casos inválidos
 
 def casos_invalidos():
     """Gera pares (descrição, código) dos programas que devem ser rejeitados."""
@@ -94,7 +81,6 @@ def casos_invalidos():
         with open(agrupado, encoding="utf-8") as f:
             texto = f.read()
         partes = re.split(r"^#\s*(\d+:.*)$", texto, flags=re.MULTILINE)
-        # partes = [cabeçalho, desc1, cod1, desc2, cod2, ...]
         for i in range(1, len(partes), 2):
             yield f"invalidos.orq.txt #{partes[i].strip()}", partes[i + 1]
 
@@ -107,7 +93,7 @@ def testar_invalidos():
     ok = falhas = 0
     for desc, codigo in casos_invalidos():
         print(f"--- {desc}")
-        _, erros = transpilar(codigo)   # o lexer/parser imprime a mensagem de erro
+        _, erros = transpilar(codigo)
         if erros:
             print("[  OK  ] rejeitado")
             ok += 1

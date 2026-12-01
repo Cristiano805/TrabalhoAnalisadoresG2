@@ -65,7 +65,7 @@ def t_newline(t):
     r'\n+'
     t.lexer.lineno += len(t.value)
 
-# Guarda se houve erro léxico (vamos usar isso depois para travar a geração do .py)
+# Guarda se houve erro léxico 
 erros_lexicos = []
 
 # Chamada quando aparece um caractere proibido, tipo @ ou $
@@ -78,7 +78,6 @@ def t_error(t):
 # Constrói o analisador léxico
 lexer = lex.lex()
 
-# Teste rápido rodando este arquivo diretamente
 if __name__ == "__main__":
     with open("exemplos/01_basico.orq", "r", encoding="utf-8") as f:
         codigo = f.read()

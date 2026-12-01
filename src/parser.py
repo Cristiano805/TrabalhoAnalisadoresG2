@@ -10,7 +10,7 @@ precedence = (
     ('right', 'UMINUS'),
 )
 
-# --- ESTRUTURA PRINCIPAL ---
+# Estrutura Principal
 def p_programa(p):
     'programa : INICIO comandos FIM'
     p[0] = ('programa', p[2])
@@ -23,7 +23,7 @@ def p_comandos_varios(p):
     'comandos : comandos comando'
     p[0] = p[1] + [p[2]]
 
-# --- COMANDOS ---
+# Comandos
 
 def p_comando_var(p):
     'comando : VAR ID ATRIB expr'
@@ -53,7 +53,7 @@ def p_comando_repita(p):
     'comando : REPITA expr VEZES comandos FIM'
     p[0] = ('repita', p[2], p[4])
 
-# --- PARALELO (BÔNUS) ---
+# PARALELO (BÔNUS)
 # Dentro do bloco só são aceitas chamadas SERVICO com "-> ID", e no mínimo duas.
 # Como 'chamada' é um não-terminal separado de 'comando', VAR/IMPRIMIR/SE/REPITA
 # e PARALELO aninhado são rejeitados pela própria gramática.
@@ -108,7 +108,7 @@ def ids_da_expr(no):
         case _:
             return set()
 
-# --- ARGUMENTOS DE SERVIÇO ---
+# Argumentos de serviço
 
 def p_argumentos_opc_vazio(p):
     'argumentos_opc :'
@@ -126,9 +126,7 @@ def p_argumentos_varios(p):
     'argumentos : argumentos VIRGULA expr'
     p[0] = p[1] + [p[3]]
 
-# --- EXPRESSÕES ---
-
-# --- EXPRESSÕES ---
+# Expressões
 
 def p_expr_binaria(p):
     '''expr : expr MAIS expr
@@ -171,7 +169,7 @@ def p_expr_falso(p):
     'expr : FALSO'
     p[0] = ('bool', False)
 
-# --- TRATAMENTO DE ERRO SINTÁTICO ---
+# Tratamento de erro sintático
 
 def registrar_erro(msg):
     print(msg)
@@ -187,7 +185,6 @@ def p_error(p):
 # Constrói o analisador sintático
 parser = yacc.yacc()
 
-# Teste rápido rodando este arquivo diretamente
 if __name__ == "__main__":
     with open("exemplos/02_loja.orq", "r", encoding="utf-8") as f:
         codigo = f.read()
